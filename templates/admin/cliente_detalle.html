@@ -1,0 +1,123 @@
+{% extends "base_admin.html" %}
+{% block title %}{{ cliente.nombre }}{% endblock %}
+{% block content %}
+<div class="mb-6 flex items-center gap-3">
+  <a href="/admin/clientes" class="text-slate-400 hover:text-slate-600 text-sm">← Clientes</a>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+  <!-- Perfil -->
+  <div class="lg:col-span-1 space-y-4">
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 text-center">
+      <div class="w-16 h-16 rounded-full bg-orange-100 text-orange-600 font-bold text-2xl flex items-center justify-center mx-auto mb-4 uppercase">
+        {{ cliente.nombre[0] }}
+      </div>
+      <h1 class="text-xl font-bold text-slate-800">{{ cliente.nombre }}</h1>
+      {% if cliente.cumple_hoy() %}
+        <p class="text-orange-500 text-sm font-medium mt-1">🎂 ¡Cumpleaños hoy!</p>
+      {% endif %}
+      <div class="mt-4 space-y-2 text-sm text-left">
+        {% if cliente.telefono %}
+        <div class="flex items-center gap-2 text-slate-600">
+          <span>📱</span><span>{{ cliente.telefono }}</span>
+        </div>
+        {% endif %}
+        {% if cliente.email %}
+        <div class="flex items-center gap-2 text-slate-600">
+          <span>✉️</span><span>{{ cliente.email }}</span>
+        </div>
+        {% endif %}
+        {% if cliente.cumpleanos %}
+        <div class="flex items-center gap-2 text-slate-600">
+          <span>🎂</span><span>{{ cliente.cumpleanos }}</span>
+        </div>
+        {% endif %}
+        <div class="flex items-center gap-2 text-slate-500 text-xs">
+          <span>📅</span><span>Registrado: {{ cliente.fecha_registro }}</span>
+        </div>
+        {% if cliente.ultima_visita %}
+        <div class="flex items-center gap-2 text-slate-500 text-xs">
+          <span>🕐</span><span>Última visita: {{ cliente.ultima_visita }}</span>
+        </div>
+        {% endif %}
+      </div>
+      <div class="mt-4">
+        {% if cliente.acepta_promociones %}
+          <span class="bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">Acepta promociones</span>
+        {% else %}
+          <span class="bg-slate-100 text-slate-500 text-xs font-semibold px-3 py-1 rounded-full">Sin promociones</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Acciones -->
+    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2">
+      <a href="/admin/clientes/{{ cliente.id }}/editar"
+        class="flex items-center gap-2 w-full px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
+        ✏️ Editar datos
+      </a>
+      <form action="/admin/clientes/{{ cliente.id }}/visita" method="POST">
+        <button type="submit"
+          class="flex items-center gap-2 w-full px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 transition text-left">
+          ✅ Registrar visita hoy
+        </button>
+      </form>
+      <a href="/admin/promociones/nueva"
+        class="flex items-center gap-2 w-full px-4 py-2.5 rounded-xl text-sm font-medium text-orange-600 hover:bg-orange-50 transition">
+        📣 Enviar promoción
+      </a>
+      <form action="/admin/clientes/{{ cliente.id }}/eliminar" method="POST"
+        onsubmit="return confirm('¿Eliminar a {{ cliente.nombre }}? Esta acción no se puede deshacer.')">
+        <button type="submit"
+          class="flex items-center gap-2 w-full px-4 py-2.5 rounded-xl text-sm font-medium text-red-500 hover:bg-red-50 transition text-left">
+          🗑️ Eliminar cliente
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Detalles y visitas -->
+  <div class="lg:col-span-2 space-y-4">
+
+    <!-- Info adicional -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+      <h2 class="font-bold text-slate-800 mb-4">Información adicional</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+        <div>
+          <p class="text-slate-400 text-xs font-medium uppercase mb-1">Alergias</p>
+          <p class="text-slate-700">{{ cliente.alergias or 'Ninguna registrada' }}</p>
+        </div>
+        <div>
+          <p class="text-slate-400 text-xs font-medium uppercase mb-1">Platos favoritos</p>
+          <p class="text-slate-700">{{ cliente.platos_favoritos or 'No especificado' }}</p>
+        </div>
+        {% if cliente.notas %}
+        <div class="sm:col-span-2">
+          <p class="text-slate-400 text-xs font-medium uppercase mb-1">Notas</p>
+          <p class="text-slate-700">{{ cliente.notas }}</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Historial de visitas -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+      <h2 class="font-bold text-slate-800 mb-4">Historial de visitas ({{ visitas|length }})</h2>
+      {% if visitas %}
+      <div class="space-y-2 max-h-60 overflow-y-auto">
+        {% for v in visitas %}
+        <div class="flex items-center gap-3 py-2 border-b border-slate-50 last:border-0">
+          <span class="text-slate-400">🗓️</span>
+          <span class="text-sm text-slate-700">{{ v.fecha }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="text-slate-400 text-sm">No se han registrado visitas aún.</p>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

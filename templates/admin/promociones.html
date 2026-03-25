@@ -1,0 +1,64 @@
+{% extends "base_admin.html" %}
+{% block title %}Promociones{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-8">
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800">Promociones</h1>
+    <p class="text-slate-500 text-sm mt-1">Historial de campañas enviadas</p>
+  </div>
+  <a href="/admin/promociones/nueva" class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition">
+    + Nueva promoción
+  </a>
+</div>
+
+{% if promociones %}
+<div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 border-b border-slate-200">
+      <tr>
+        <th class="text-left px-6 py-4 font-semibold text-slate-600">Título</th>
+        <th class="text-left px-6 py-4 font-semibold text-slate-600">Canal</th>
+        <th class="text-left px-6 py-4 font-semibold text-slate-600">Fecha</th>
+        <th class="text-left px-6 py-4 font-semibold text-slate-600">Destinatarios</th>
+        <th class="text-left px-6 py-4 font-semibold text-slate-600">Exitosos</th>
+        <th class="px-6 py-4"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      {% for p in promociones %}
+      <tr class="hover:bg-slate-50 transition">
+        <td class="px-6 py-4 font-medium text-slate-800">{{ p.titulo }}</td>
+        <td class="px-6 py-4">
+          {% if p.canal == 'email' %}
+            <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-1 rounded-full">✉️ Email</span>
+          {% elif p.canal == 'sms' %}
+            <span class="bg-purple-100 text-purple-700 text-xs font-semibold px-2 py-1 rounded-full">📱 SMS</span>
+          {% elif p.canal == 'whatsapp' %}
+            <span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-1 rounded-full">💬 WhatsApp</span>
+          {% endif %}
+        </td>
+        <td class="px-6 py-4 text-slate-400">{{ p.fecha_envio }}</td>
+        <td class="px-6 py-4 text-slate-600">{{ p.total_destinatarios }}</td>
+        <td class="px-6 py-4">
+          <span class="{% if p.exitosos == p.total_destinatarios %}text-green-600{% else %}text-orange-500{% endif %} font-semibold">
+            {{ p.exitosos }}/{{ p.total_destinatarios }}
+          </span>
+        </td>
+        <td class="px-6 py-4">
+          <a href="/admin/promociones/{{ p.id }}" class="text-orange-500 hover:text-orange-700 font-medium">Ver →</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="bg-white rounded-2xl shadow-sm border border-slate-200 py-16 text-center">
+  <div class="text-5xl mb-4">📣</div>
+  <p class="text-slate-500 mb-4">Aún no has enviado ninguna promoción.</p>
+  <a href="/admin/promociones/nueva" class="inline-block bg-orange-500 text-white px-6 py-2.5 rounded-xl text-sm font-semibold hover:bg-orange-600 transition">
+    Crear primera promoción
+  </a>
+</div>
+{% endif %}
+{% endblock %}

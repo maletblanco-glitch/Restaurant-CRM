@@ -1,0 +1,69 @@
+{% extends "base_admin.html" %}
+{% block title %}Código QR{% endblock %}
+{% block content %}
+<div class="mb-8">
+  <h1 class="text-2xl font-bold text-slate-800">Código QR de registro</h1>
+  <p class="text-slate-500 text-sm mt-1">Muestra este código en tu restaurante para que los clientes se registren</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl">
+
+  <!-- QR -->
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center">
+    <img src="/admin/qr/imagen" alt="Código QR de registro"
+      class="w-64 h-64 mx-auto rounded-xl shadow-md mb-6"/>
+    <p class="text-slate-500 text-sm mb-2">URL del formulario:</p>
+    <p class="text-orange-500 font-mono text-sm break-all bg-orange-50 px-4 py-2 rounded-lg mb-6">{{ registro_url }}</p>
+    <div class="flex gap-3 justify-center">
+      <a href="/admin/qr/imagen" download="qr-registro.png"
+        class="bg-slate-800 hover:bg-slate-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition">
+        ⬇️ Descargar PNG
+      </a>
+      <a href="{{ registro_url }}" target="_blank"
+        class="border border-slate-200 text-slate-600 hover:bg-slate-50 px-5 py-2.5 rounded-xl text-sm font-medium transition">
+        🔗 Abrir formulario
+      </a>
+    </div>
+  </div>
+
+  <!-- Instrucciones -->
+  <div class="space-y-4">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+      <h2 class="font-bold text-slate-800 mb-4">¿Cómo usarlo?</h2>
+      <ol class="space-y-4 text-sm text-slate-600">
+        <li class="flex gap-3">
+          <span class="w-6 h-6 rounded-full bg-orange-100 text-orange-600 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+          <span>Descarga la imagen PNG del código QR.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="w-6 h-6 rounded-full bg-orange-100 text-orange-600 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+          <span>Imprímela o muéstrala en una tablet en la entrada o en las mesas del restaurante.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="w-6 h-6 rounded-full bg-orange-100 text-orange-600 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+          <span>El cliente escanea el QR con su celular y llena el formulario en menos de un minuto.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="w-6 h-6 rounded-full bg-orange-100 text-orange-600 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">4</span>
+          <span>Los datos quedan registrados automáticamente y ya puedes enviarle promociones.</span>
+        </li>
+      </ol>
+    </div>
+
+    <div class="bg-orange-50 border border-orange-200 rounded-2xl p-5">
+      <h3 class="font-semibold text-orange-800 mb-2">💡 Consejo</h3>
+      <p class="text-sm text-orange-700">
+        Si tu restaurante tiene acceso a internet desde las mesas, coloca el QR en un acrílico junto al menú para aumentar los registros.
+      </p>
+    </div>
+
+    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+      <h3 class="font-semibold text-slate-700 mb-2">🔧 URL personalizada</h3>
+      <p class="text-sm text-slate-500 mb-3">
+        Si publicas la app en internet, actualiza <code class="bg-white px-1 py-0.5 rounded text-xs border">BASE_URL</code> en tu archivo <code class="bg-white px-1 py-0.5 rounded text-xs border">.env</code> y el QR se regenerará automáticamente.
+      </p>
+      <p class="font-mono text-xs text-slate-600 bg-white px-3 py-2 rounded-lg border">BASE_URL=https://tu-dominio.com</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

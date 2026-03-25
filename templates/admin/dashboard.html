@@ -1,0 +1,103 @@
+{% extends "base_admin.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="mb-8">
+  <h1 class="text-2xl font-bold text-slate-800">Dashboard</h1>
+  <p class="text-slate-500 text-sm mt-1">Resumen general de tus clientes</p>
+</div>
+
+<!-- Stats -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+  <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+    <div class="flex items-center justify-between mb-4">
+      <span class="text-slate-500 text-sm font-medium">Total clientes</span>
+      <span class="text-2xl">👥</span>
+    </div>
+    <p class="text-3xl font-bold text-slate-800">{{ total }}</p>
+  </div>
+
+  <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+    <div class="flex items-center justify-between mb-4">
+      <span class="text-slate-500 text-sm font-medium">Nuevos esta semana</span>
+      <span class="text-2xl">📈</span>
+    </div>
+    <p class="text-3xl font-bold text-green-600">{{ ultima_semana }}</p>
+  </div>
+
+  <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+    <div class="flex items-center justify-between mb-4">
+      <span class="text-slate-500 text-sm font-medium">Cumpleaños hoy</span>
+      <span class="text-2xl">🎂</span>
+    </div>
+    <p class="text-3xl font-bold text-orange-500">{{ cumples|length }}</p>
+  </div>
+
+  <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+    <div class="flex items-center justify-between mb-4">
+      <span class="text-slate-500 text-sm font-medium">Promociones enviadas</span>
+      <span class="text-2xl">📣</span>
+    </div>
+    <p class="text-3xl font-bold text-slate-800">{{ promo_count }}</p>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <!-- Cumpleaños hoy -->
+  {% if cumples %}
+  <div class="bg-orange-50 border border-orange-200 rounded-2xl p-6">
+    <h2 class="font-bold text-orange-800 mb-4 flex items-center gap-2">
+      🎂 Cumpleaños de hoy
+    </h2>
+    <div class="space-y-3">
+      {% for c in cumples %}
+      <div class="flex items-center justify-between bg-white rounded-xl px-4 py-3 shadow-sm">
+        <div>
+          <p class="font-semibold text-slate-800">{{ c.nombre }}</p>
+          <p class="text-xs text-slate-500">{{ c.telefono or c.email or 'Sin contacto' }}</p>
+        </div>
+        <a href="/admin/clientes/{{ c.id }}" class="text-orange-500 hover:text-orange-700 text-sm font-medium">Ver →</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Clientes recientes -->
+  <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="font-bold text-slate-800">Registros recientes</h2>
+      <a href="/admin/clientes" class="text-orange-500 text-sm hover:underline">Ver todos</a>
+    </div>
+    {% if recientes %}
+    <div class="space-y-3">
+      {% for c in recientes %}
+      <div class="flex items-center justify-between py-2 border-b border-slate-100 last:border-0">
+        <div>
+          <p class="font-medium text-slate-800 text-sm">{{ c.nombre }}</p>
+          <p class="text-xs text-slate-400">{{ c.fecha_registro }}</p>
+        </div>
+        <a href="/admin/clientes/{{ c.id }}" class="text-xs text-orange-500 hover:underline">Ver</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-slate-400 text-sm text-center py-8">Aún no hay clientes registrados.<br>
+      <a href="/admin/qr" class="text-orange-500 hover:underline">Genera tu QR</a> para empezar.
+    </p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Quick actions -->
+<div class="mt-6 flex flex-wrap gap-3">
+  <a href="/admin/qr" class="inline-flex items-center gap-2 bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-700 transition">
+    📱 Ver código QR
+  </a>
+  <a href="/admin/promociones/nueva" class="inline-flex items-center gap-2 bg-orange-500 text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-orange-600 transition">
+    📣 Nueva promoción
+  </a>
+  <a href="/admin/clientes" class="inline-flex items-center gap-2 bg-white text-slate-700 px-5 py-2.5 rounded-xl text-sm font-medium border border-slate-200 hover:bg-slate-50 transition">
+    👥 Ver clientes
+  </a>
+</div>
+{% endblock %}
